@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tonight's Sky Guide</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0f1a;
+    color: white;
+}
+
+/* LOGIN */
+#loginScreen {
+    position: fixed;
+    inset: 0;
+    background: #0b0f1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+#loginCard {
+    background: #131b2f;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    border: 1px solid #31406b;
+}
+#loginCard input,
+#loginCard button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+#loginCard button {
+    background: #4b72ff;
+    color: white;
+    cursor: pointer;
+}
+
+/* NAVBAR */
+nav {
+    background: #0e1528;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 14px;
+    border-bottom: 1px solid #31406b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: #81a4ff;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* COMMON */
+header {
+    background: #11182a;
+    padding: 22px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+.section {
+    padding: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+h2 {
+    color: #81a4ff;
+}
+.box {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: #131b2f;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #31406b;
+}
+.box:hover {
+    transform: scale(1.03);
+}
+.hidden {
+    display: none;
+}
+
+/* FORMS */
+form {
+    background: #131b2f;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #31406b;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    padding: 10px 15px;
+    background: #4b72ff;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#msg {
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<form id="loginScreen">
+    <div id="loginCard">
+        <h2>Login / Register</h2>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit">Enter</button>
+    </div>
+</form>
+
+<!-- MAIN WEBSITE -->
+<div id="mainWebsite" class="hidden">
+
+<header>
+Tonight's Sky Guide<br>
+<span style="font-size:12px;color:#ccc;">website made for beginner sky watchers</span>
+</header>
+
+<nav>
+    <a onclick="showSection('sky')">Sky Tonight</a>
+    <a onclick="showSection('explore')">Explore</a>
+</nav>
+
+<!-- SKY TONIGHT (ORIGINAL CONTENT INTACT) -->
+<div id="sky" class="section">
+
+<h2>Visible Constellations Tonight</h2>
+
+<div class="box">
+    <h3>Orion</h3>
+    <div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/OrionCC.jpg/330px-OrionCC.jpg"
+             style="width:220px;border-radius:6px;">
+    </div>
+    <div>
+        <p>Recognized by the three stars forming its belt.</p>
+        <p><strong>Best time:</strong> Evening</p>
+        <p><strong>Direction:</strong> South-East</p>
+        <p><strong>Visibility:</strong> Very clear</p>
+    </div>
+</div>
+
+<div class="box">
+    <h3>Ursa Major</h3>
+    <img src="https://starwalk.space/gallery/images/ursa-major/1920x1080.jpg"
+         style="width:50%;border-radius:6px;">
+    <p>Easily spotted due to its Big Dipper shape.</p>
+</div>
+
+<div class="box">
+    <h3>Taurus</h3>
+    <img src="https://earthsky.org/upl/2022/02/Taurus-the-Bull-1-e1643896354499.jpg"
+         style="width:50%;border-radius:6px;">
+    <p>Contains the bright star Aldebaran.</p>
+</div>
+
+<div class="box">
+    <h3>Cassiopeia</h3>
+    <img src="https://theplanets.org/123/2021/05/cassiopeia-constellation.jpg"
+         style="width:50%;border-radius:6px;">
+    <p>Shaped like the letter W.</p>
+</div>
+
+<h2>Moon Phase</h2>
+<div class="box">
+    <p>Tonight: Waxing Gibbous</p>
+</div>
+
+<h2>Subscribe for Updates</h2>
+<form id="form">
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <button type="submit">Submit</button>
+</form>
+<p id="msg"></p>
+
+</div>
+
+<!-- EXPLORE (EXPANDED + BIGGER IMAGES) -->
+<div id="explore" class="section hidden">
+    <h2>Explore the Night Sky</h2>
+
+    <div class="box">
+        <img src="https://cdn.mos.cms.futurecdn.net/x6pRGMWXaMNPjRqnZnxctc.jpg"
+             style="width:260px;border-radius:10px;">
+        <div>
+            <h3>Beginner-Friendly Platform</h3>
+            <p>
+                Designed for <strong>beginner sky watchers</strong> starting
+                astronomy using naked eyes or simple binoculars.
+            </p>
+        </div>
+    </div>
+
+    <div class="box">
+        <img src="https://experimentexchange.com/wp-content/uploads/2016/07/constellations.jpg"
+             style="width:260px;border-radius:10px;">
+        <div>
+            <h3>What You Can Observe</h3>
+            <p>
+                Easily observe bright constellations, the Moon,
+                and visible planets like Jupiter without telescopes.
+            </p>
+        </div>
+    </div>
+
+    <div class="box">
+        <img src="https://www.timeanddate.com/scripts/sunmap.php?iso=20240621T0000"
+             style="width:260px;border-radius:10px;">
+        <div>
+            <h3>Importance of Clear Skies</h3>
+            <p>
+                Clear skies are essential. Clouds and haze
+                can block celestial visibility.
+            </p>
+        </div>
+    </div>
+
+    <div class="box">
+        <img src="https://media.licdn.com/dms/image/v2/D5612AQE45Pd7hLB1XA/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1690445246545?e=2147483647&v=beta&t=ZohvNy1C_-v8vfL1NUv4yObZ0zmfnzca5986sA_UX-o"
+             style="width:260px;border-radius:10px;">
+        <div>
+            <h3>Light Pollution Awareness</h3>
+            <p>
+                City lights reduce star visibility.
+                Darker locations improve stargazing.
+            </p>
+        </div>
+    </div>
+
+    <div class="box">
+        <img src="https://www.hammockuniverse.com/cdn/shop/articles/HammockU-stargazing_1200x.jpg?v=1678896365"
+             style="width:260px;border-radius:10px;">
+        <div>
+            <h3>Best Time for Stargazing</h3>
+            <p>
+                Late evening to midnight offers the
+                darkest skies and best views.
+            </p>
+        </div>
+    </div>
+
+    <div class="box">
+        <h3>Educational Purpose</h3>
+        <p>
+            This website simplifies astronomy concepts
+            and provides visual learning for students
+            and beginners.
+        </p>
+    </div>
+</div>
+
+<p style="text-align:center;font-size:10px;color:#777;margin:40px;">
+by – Paaritosh Mittal and Pavan Arya
+</p>
+
+</div>
+
+<script>
+loginScreen.addEventListener("submit", e => {
+    e.preventDefault();
+    loginScreen.style.display = "none";
+    mainWebsite.classList.remove("hidden");
+});
+
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(s => s.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+form.addEventListener("submit", e => {
+    e.preventDefault();
+    msg.style.color = "lightgreen";
+    msg.innerText = "Subscription recorded (demo).";
+});
+</script>
+
+</body>
+</html>
